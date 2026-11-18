@@ -1,0 +1,38 @@
+.boton {
+    padding: 12px 28px;
+    border-radius: 20px;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.boton.primario {
+    background-color: #f0e0c295;
+    color: white;
+}
+
+.boton.primario:hover{
+    background-color: rgba(208, 190, 157, 0.584);
+}
+
+.boton.secundario {
+    background-color: #f1db9b;
+    color: rgb(49, 46, 24);
+}
+
+.boton.secundario:hover
+{
+    background-color: rgb(206, 185, 121);
+}
+
+.boton.contorno {
+    background-color: transparent;
+    color: #2b2920;
+    border-color: #d5d9e5;
+}
+
+
+
+
+
+
+

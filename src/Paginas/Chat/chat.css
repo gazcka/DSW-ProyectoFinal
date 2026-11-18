@@ -1,0 +1,51 @@
+
+.chat {
+    width: 350px;
+    margin: 30px auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    background-color: #502929;
+}
+
+.chat-mensajes {
+    height: 300px;
+    overflow-y: auto; /* Permite el desplazamiento vertical si el contenido excede la altura */
+    padding: 10px; 
+    background-color: #c39393;
+    margin-bottom: 15px;
+}
+
+.mensaje {
+    background-color: #511515;
+    padding: 8px 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    width: fit-content;
+    max-width: 85%;
+    overflow-wrap: anywhere;
+    color : rgb(255, 255, 254);
+}
+
+.chat form {
+    display: flex;
+    gap: 8px;
+}
+
+.chat input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ccc; 
+    background-color: #fffafa95;
+    
+}
+
+.chat button {
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    background-color: #f0e0c295;
+
+}
