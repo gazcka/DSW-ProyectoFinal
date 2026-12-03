@@ -1,0 +1,63 @@
+/* Tarjeta principal para mostrar avisos e información */
+.espacioInformacion {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--superficie);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    overflow: hidden;
+}
+
+/* Imagen que aparece en la parte superior de la tarjeta */
+.espacioInformacion img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Mantiene proporción horizontal */
+    object-fit: cover; /* Ajusta la imagen sin deformarla */
+}
+
+/* Contenedor del texto de la tarjeta */
+.textoInformacion {
+    padding: 20px 22px;
+}
+
+/* Elimina los márgenes de los encabezados */
+.espacioInformacion h3,
+.espacioInformacion h4 {
+    margin: 0;
+}
+
+/* Título principal del aviso */
+.espacioInformacion h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+
+/* Subtítulo o fecha del aviso */
+.espacioInformacion h4 {
+    margin-top: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+}
+
+/* Texto principal de la información */
+.espacioInformacion p {
+    margin: 14px 0 0;
+    color: var(--texto);
+    line-height: 1.55;
+    white-space: pre-line; /* Respeta los saltos de línea */
+    overflow-wrap: anywhere; /* Evita desbordamientos */
+}
+
+/* Contenedor de botones de acciones */
+.accionesInformacion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--borde);
+}

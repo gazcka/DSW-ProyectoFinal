@@ -1,51 +1,319 @@
+/* Contenedor principal que centra el chat en la página */
+.chat-container {
+    display: flex; /* Activa Flexbox */
+    justify-content: center; /* Centra horizontalmente */
+    align-items: flex-start; /* Alinea el contenido arriba */
+}
 
+/* Tarjeta principal del chat */
 .chat {
-    width: 350px;
-    margin: 30px auto;
-    padding: 20px;
-    border: 1px solid #ccc;
-    border-radius: 12px;
-    background-color: #502929;
+    display: flex; /* Organiza los elementos con Flexbox */
+    flex-direction: column; /* Coloca los elementos verticalmente */
+    width: 100%; /* Ocupa todo el ancho disponible */
+    max-width: 680px; /* Limita el ancho máximo */
+    border-radius: 24px; /* Redondea las esquinas */
+    background-color: var(--superficie); /* Usa el color de superficie */
+    box-shadow: var(--sombra); /* Agrega sombra */
+    overflow: hidden; /* Oculta contenido que sobresalga */
 }
 
-.chat-mensajes {
-    height: 300px;
-    overflow-y: auto; /* Permite el desplazamiento vertical si el contenido excede la altura */
-    padding: 10px; 
-    background-color: #c39393;
-    margin-bottom: 15px;
+/* Encabezado del chat */
+.chat-encabezado {
+    display: flex; /* Coloca icono y texto en una fila */
+    align-items: center; /* Centra verticalmente */
+    gap: 12px; /* Espacio entre elementos */
+    padding: 14px 18px; /* Espaciado interno */
+    border-bottom: 1px solid var(--borde); /* Línea inferior */
+    background-color: #fafafc; /* Fondo claro */
 }
 
-.mensaje {
-    background-color: #511515;
-    padding: 8px 12px;
-    border-radius: 10px;
-    margin-bottom: 10px;
-    width: fit-content;
-    max-width: 85%;
-    overflow-wrap: anywhere;
-    color : rgb(255, 255, 254);
-}
-
-.chat form {
+/* Icono circular del chat */
+.chat-icono {
     display: flex;
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+    flex-shrink: 0; /* Evita que se encoja */
+    width: 44px;
+    height: 44px;
+    border-radius: 50%; /* Forma circular */
+    background: linear-gradient(135deg, #8a63e6, #5b3fb0); /* Degradado morado */
+    color: white;
+}
+
+/* Título del encabezado */
+.chat-encabezado h1 {
+    font-size: 1.08rem; /* Tamaño del texto */
+    font-weight: 700; /* Texto en negritas */
+    letter-spacing: -0.01em; /* Reduce el espacio entre letras */
+}
+
+/* Descripción del encabezado */
+.chat-encabezado p {
+    font-size: 0.85rem;
+    color: var(--texto-suave); /* Color de texto secundario */
+}
+
+/* Área donde aparecen los mensajes */
+.chat-mensajes {
+    height: min(60vh, 520px); /* Altura máxima de 520px o 60% de pantalla */
+    overflow-y: auto; /* Permite desplazarse verticalmente */
+    padding: 8px 14px 16px;
+    background-color: var(--superficie);
+}
+
+/* Mensaje que aparece cuando el chat está vacío */
+.chat-vacio {
+    text-align: center; /* Centra el texto */
+    padding: 40px 10px;
+    color: var(--texto-suave);
+}
+
+/* Separador que indica el día de los mensajes */
+.chat-dia {
+    display: flex;
+    justify-content: center;
+    margin: 14px 0 10px;
+}
+
+/* Estilo de la etiqueta del día */
+.chat-dia span {
+    padding: 3px 12px;
+    border-radius: 999px; /* Bordes completamente redondos */
+    background-color: var(--fondo);
+    color: var(--texto-suave);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+/* Contenedor de cada mensaje */
+.mensaje-contenedor {
+    display: flex;
+    align-items: flex-end; /* Alinea los elementos abajo */
     gap: 8px;
+    margin-bottom: 3px;
 }
 
-.chat input {
-    flex: 1;
-    padding: 10px;
-    border-radius: 10px;
-    border: 1px solid #ccc; 
-    background-color: #fffafa95;
-    
+/* Agrega espacio al terminar un grupo de mensajes */
+.mensaje-contenedor.fin-grupo {
+    margin-bottom: 12px;
 }
 
-.chat button {
-    padding: 10px;
-    border-radius: 10px;
-    margin-bottom: 10px;
+/* Invierte la dirección para colocar los mensajes propios a la derecha */
+.mensaje-contenedor.mio {
+    flex-direction: row-reverse;
+}
+
+/* Espacio reservado para el avatar */
+.chat-avatar {
+    display: flex;
+    flex-shrink: 0;
+    width: 30px;
+}
+
+/* Contenedor del nombre y la burbuja */
+.mensaje-cuerpo {
+    display: flex;
+    flex-direction: column; /* Coloca nombre y mensaje verticalmente */
+    align-items: flex-start;
+    min-width: 0;
+    max-width: 76%; /* Limita el ancho del mensaje */
+}
+
+/* Alinea los mensajes propios a la derecha */
+.mensaje-contenedor.mio .mensaje-cuerpo {
+    align-items: flex-end;
+}
+
+/* Nombre de la persona que escribió */
+.usuario {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 12px 3px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--texto-suave);
+}
+
+/* Etiqueta que identifica al comité */
+.usuario .etiqueta {
+    padding: 1px 8px;
+    font-size: 0.68rem;
+}
+
+/* Burbuja que contiene el texto del mensaje */
+.mensaje {
+    display: flex;
+    flex-wrap: wrap; /* Permite que el contenido pase a otra línea */
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 2px 10px;
+    padding: 8px 13px;
+    border-radius: 20px;
+    background-color: var(--burbuja);
+    color: var(--texto);
+    overflow-wrap: anywhere; /* Evita que palabras largas se salgan */
+}
+
+/* Redondea de manera diferente la última burbuja de cada grupo */
+.mensaje-contenedor.fin-grupo .mensaje {
+    border-bottom-left-radius: 6px;
+}
+
+/* Cambia el color de las burbujas propias */
+.mensaje-contenedor.mio .mensaje {
+    background: linear-gradient(180deg, #7050cc, #6342bd);
+    color: white;
+}
+
+/* Ajusta la esquina de la última burbuja propia */
+.mensaje-contenedor.mio.fin-grupo .mensaje {
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 6px;
+}
+
+/* Texto del mensaje */
+.mensaje p {
+    flex: 1 1 auto; /* Permite que el texto ocupe el espacio disponible */
+    margin: 0;
+}
+
+/* Hora en que se envió el mensaje */
+.mensaje time {
+    font-size: 0.7rem;
+    color: var(--texto-suave);
+    font-variant-numeric: tabular-nums; /* Alinea visualmente los números */
+}
+
+/* La hora de los mensajes propios aparece en blanco */
+.mensaje-contenedor.mio .mensaje time {
+    color: white;
+}
+
+/* Botón para eliminar un mensaje */
+.chat-borrar {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    margin: -4px -6px;
+    border: none;
+    border-radius: 50%;
+    background-color: transparent;
+    color: #6e6e76;
+    cursor: pointer; /* Cambia el cursor al pasar encima */
+}
+
+/* Efecto cuando el usuario pasa el cursor por el botón */
+.chat-borrar:hover {
+    background-color: var(--error-fondo);
+    color: var(--error);
+}
+
+/* Formulario para escribir mensajes */
+.chat-formulario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-top: 1px solid var(--borde);
+    background-color: #fafafc;
+}
+
+/* Campo donde se escribe el mensaje */
+.chat-formulario input {
+    flex: 1; /* Ocupa el espacio disponible */
+    min-width: 0;
+    min-height: 44px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--borde-campo);
+    background-color: white;
+    color: var(--texto);
+}
+
+/* Efecto al seleccionar el campo de escritura */
+.chat-formulario input:focus {
+    outline: none;
+    border-color: var(--morado);
+    box-shadow: 0 0 0 3px rgba(119, 85, 209, 0.25);
+}
+
+/* Color del texto de ejemplo del input */
+.chat-formulario input::placeholder {
+    color: var(--texto-suave);
+    opacity: 1;
+}
+
+/* Contador de caracteres */
+.chat-contador {
+    font-size: 0.78rem;
+    color: var(--texto-suave);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Botón circular para enviar mensajes */
+.chat-formulario button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border: none;
+    border-radius: 50%;
     cursor: pointer;
-    background-color: #f0e0c295;
+    background-color: var(--morado);
+    color: white;
+    transition: transform 0.1s; /* Anima el cambio de tamaño */
+}
 
+/* Efecto al presionar el botón */
+.chat-formulario button:active {
+    transform: scale(0.92);
+}
+
+/* Apariencia del botón cuando está deshabilitado */
+.chat-formulario button:disabled {
+    background-color: var(--relleno);
+    color: var(--texto-suave);
+    cursor: not-allowed;
+}
+
+/* Aviso para usuarios que no han iniciado sesión */
+.chat-sinSesion {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 16px;
+    border-top: 1px solid var(--borde);
+    background-color: var(--lila-suave);
+}
+
+/* Estilo del icono de bloqueo */
+.chat-sinSesion svg {
+    flex-shrink: 0;
+    color: var(--morado);
+}
+
+/* Adaptación del chat a pantallas pequeñas */
+@media (max-width: 760px) {
+    .chat {
+        border-radius: 20px;
+    }
+
+    .chat-mensajes {
+        height: calc(100vh - var(--alto-header) - var(--alto-pestanas) - 220px);
+        /* Ajusta la altura considerando los elementos de la pantalla */
+        height: calc(100dvh - var(--alto-header) - var(--alto-pestanas) - 220px);
+        min-height: 240px;
+        padding: 6px 10px 12px;
+    }
+
+    /* Permite que las burbujas sean un poco más anchas en celular */
+    .mensaje-cuerpo {
+        max-width: 80%;
+    }
 }

@@ -1,0 +1,117 @@
+/* Tarjeta que contiene la información de cada lugar */
+.tarjetaLugar {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--superficie);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    overflow: hidden; /* Evita que el contenido salga de los bordes */
+}
+
+/* Imagen del lugar y espacio alternativo cuando no hay foto */
+.tarjetaLugar img,
+.tarjetaLugar-sinFoto {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9; /* Mantiene proporción horizontal */
+    object-fit: cover; /* Ajusta la imagen sin deformarla */
+}
+
+/* Diseño del espacio que aparece cuando no carga la fotografía */
+.tarjetaLugar-sinFoto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--relleno);
+    color: var(--texto-suave);
+    font-size: 0.9rem;
+}
+
+/* Contenedor de la información del lugar */
+.tarjetaLugar-cuerpo {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 20px 20px;
+}
+
+/* Título del lugar */
+.tarjetaLugar h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* Información como dirección y capacidad */
+.tarjetaLugar-dato {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.92rem;
+    color: var(--texto-suave);
+}
+
+/* Evita que los iconos se reduzcan */
+.tarjetaLugar-dato svg {
+    flex-shrink: 0;
+}
+
+/* Descripción del lugar */
+.tarjetaLugar-descripcion {
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+}
+
+/* Cuadro que organiza los precios en dos columnas */
+.tarjetaLugar-precios {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: var(--radio-chico);
+    background-color: var(--fondo);
+}
+
+/* Organiza los textos de cada columna */
+.tarjetaLugar-precios div {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Estilo de los nombres de los precios */
+.tarjetaLugar-precios small,
+.tarjetaLugar-titulo {
+    color: var(--texto-suave);
+    font-size: 0.8rem;
+}
+
+/* Destaca las cantidades de dinero */
+.tarjetaLugar-precios strong {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Resalta en morado el costo por persona */
+.tarjetaLugar-precios div:last-child strong {
+    color: var(--morado);
+}
+
+/* Lista de servicios que incluye el lugar */
+.tarjetaLugar-incluye {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none; /* Quita las viñetas */
+}
+
+/* Mantiene los botones al final de la tarjeta */
+.tarjetaLugar .acciones {
+    margin-top: auto;
+    padding-top: 8px;
+}

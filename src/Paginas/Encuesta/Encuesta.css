@@ -1,0 +1,98 @@
+/* Tarjeta que muestra el avance de las encuestas que ya votó el estudiante */
+.encuesta-avance {
+    display: flex; /* Organiza icono y texto en una fila */
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+    padding: 16px 20px;
+}
+
+/* Color del icono de avance */
+.encuesta-avance svg {
+    flex-shrink: 0;
+    color: var(--morado);
+}
+
+/* Contenedor del texto y la barra de progreso */
+.encuesta-avance > div {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+/* Texto secundario del avance */
+.encuesta-avance span {
+    font-size: 0.88rem;
+    color: var(--texto-suave);
+}
+
+/* Fondo de la barra de progreso */
+.encuesta-avance-barra {
+    height: 8px;
+    margin-top: 6px;
+    border-radius: 999px;
+    background-color: var(--relleno);
+    overflow: hidden;
+}
+
+/* Parte coloreada que representa el progreso */
+.encuesta-avance-barra div {
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--morado);
+    transition: width 0.4s; /* Anima el avance */
+}
+
+/* Contenedor de los filtros por categoría */
+.encuesta-filtros {
+    margin-bottom: 20px;
+}
+
+/* Rejilla donde aparecen las tarjetas de encuestas */
+.encuesta-rejilla {
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    align-items: start;
+}
+
+/* Cada opción del formulario de nueva encuesta */
+.encuesta-opcion {
+    display: grid;
+    grid-template-columns: 1fr 150px auto; /* Texto, costo y botón */
+    gap: 8px;
+    align-items: end;
+}
+
+/* Contenedor de todas las opciones */
+.encuesta-opciones {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+/* Título del grupo de opciones */
+.encuesta-opciones legend {
+    padding: 0;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+/* Adaptación para teléfonos */
+@media (max-width: 600px) {
+
+    /* Las encuestas ocupan una sola columna */
+    .encuesta-rejilla {
+        grid-template-columns: 1fr;
+    }
+
+    /* Los campos de cada opción se colocan verticalmente */
+    .encuesta-opcion {
+        grid-template-columns: 1fr;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--borde);
+    }
+}

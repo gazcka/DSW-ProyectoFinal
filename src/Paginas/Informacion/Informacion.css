@@ -1,0 +1,21 @@
+/* Limita el ancho de la página de información */
+.informacion {
+    max-width: 720px;
+}
+
+/* Agrega espacio debajo del formulario */
+.informacion-formulario {
+    margin-bottom: 28px;
+}
+
+/* Separa el título del contenido */
+.informacion-formulario h2 {
+    margin-bottom: 16px;
+}
+
+/* Organiza los avisos verticalmente */
+.informacion-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}

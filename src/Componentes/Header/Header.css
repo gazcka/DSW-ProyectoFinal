@@ -1,0 +1,271 @@
+/* Barra de navegación fija en la parte superior */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Capa que crea el efecto de transparencia y desenfoque */
+.header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-color: rgba(255, 255, 255, 0.78);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+
+/* Organiza los elementos internos del encabezado */
+.header-contenido {
+    max-width: 1160px;
+    min-height: var(--alto-header);
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Estilos del nombre y logotipo de GraduaCedi */
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--texto);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Color del icono del logotipo */
+.header-logo svg {
+    color: var(--morado);
+}
+
+/* Contenedor de los enlaces de navegación */
+.header-nav {
+    flex: 1;
+    display: flex;
+    gap: 2px;
+}
+
+/* Apariencia de cada enlace */
+.header-nav a {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: 999px;
+    color: var(--texto);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Oculta los iconos en computadora */
+.header-nav a svg {
+    display: none;
+}
+
+/* Oculta los nombres cortos en computadora */
+.header-nav .nombre-corto {
+    display: none;
+}
+
+/* Efecto al pasar el cursor por los enlaces */
+.header-nav a:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Destaca el enlace de la página actual */
+.header-nav a.active {
+    background-color: var(--lila);
+    color: var(--morado-oscuro);
+    font-weight: 600;
+}
+
+/* Organiza el nombre y los botones del usuario */
+.header-usuario {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* Estilos del nombre del usuario */
+.header-nombre {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+/* Color del icono dentro del nombre */
+.header-nombre svg {
+    flex-shrink: 0;
+    color: var(--morado);
+}
+
+/* Recorta los nombres demasiado largos */
+.header-nombre-texto {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Estilos generales de los botones del encabezado */
+.header-entrar,
+.header-registro,
+.header-salir {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    padding: 6px 14px;
+    border: none;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* Colores de iniciar sesión y cerrar sesión */
+.header-entrar,
+.header-salir {
+    background-color: var(--lila);
+    color: var(--morado-oscuro);
+}
+
+/* Color del botón de registro */
+.header-registro {
+    background-color: var(--morado);
+    color: white;
+}
+
+/* Efecto al pasar el cursor por los botones */
+.header-entrar:hover,
+.header-registro:hover,
+.header-salir:hover {
+    opacity: 0.85;
+}
+
+/* Adaptación del encabezado para pantallas de celular y tablet */
+@media (max-width: 1000px) {
+
+    /* Reduce los espacios del encabezado */
+    .header-contenido {
+        padding: 0 14px;
+        gap: 8px;
+    }
+
+    /* Convierte la navegación en una barra fija inferior */
+    .header-nav {
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        gap: 0;
+        padding: 4px 4px calc(4px + env(safe-area-inset-bottom));
+        background-color: rgba(255, 255, 255, 0.9);
+        backdrop-filter: saturate(180%) blur(20px);
+        -webkit-backdrop-filter: saturate(180%) blur(20px);
+        border-top: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    /* Organiza cada enlace verticalmente */
+    .header-nav a {
+        flex: 1;
+        min-width: 0;
+        min-height: 50px;
+        flex-direction: column;
+        justify-content: center;
+        gap: 2px;
+        padding: 4px 0;
+        border-radius: 10px;
+        color: var(--texto-suave);
+        font-size: 0.66rem;
+    }
+
+    /* Muestra los iconos en celular */
+    .header-nav a svg {
+        display: block;
+    }
+
+    /* Oculta los nombres largos */
+    .header-nav .nombre-largo {
+        display: none;
+    }
+
+    /* Muestra los nombres cortos */
+    .header-nav .nombre-corto {
+        display: block;
+    }
+
+    /* Elimina el fondo al pasar el cursor */
+    .header-nav a:hover {
+        background-color: transparent;
+    }
+
+    /* Cambia el color de la pestaña activa */
+    .header-nav a.active {
+        background-color: transparent;
+        color: var(--morado);
+    }
+
+    /* Oculta elementos secundarios del usuario */
+    .header-nombre .etiqueta,
+    .header-entrar svg {
+        display: none;
+    }
+
+    /* Reduce el ancho del nombre */
+    .header-nombre-texto {
+        max-width: 96px;
+    }
+
+    /* Ajusta el tamaño de los botones */
+    .header-entrar,
+    .header-registro,
+    .header-salir {
+        min-height: 44px;
+        padding: 6px 12px;
+        font-size: 0.88rem;
+    }
+}
+
+/* Ajustes para celulares con pantallas muy pequeñas */
+@media (max-width: 560px) {
+
+    /* Oculta el texto de cerrar sesión */
+    .header-salir-texto {
+        display: none;
+    }
+
+    /* Deja solamente el icono de cerrar sesión */
+    .header-salir {
+        width: 44px;
+        height: 44px;
+        justify-content: center;
+        padding: 0;
+    }
+
+    /* Aumenta el espacio disponible para el nombre */
+    .header-nombre-texto {
+        max-width: 130px;
+    }
+}

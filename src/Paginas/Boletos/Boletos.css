@@ -1,0 +1,104 @@
+/* Limita el ancho máximo de la página de boletos */
+.boletos {
+    max-width: 720px;
+}
+
+/* Organiza el contenido de cada tarjeta */
+.boletos .tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+/* Centra los elementos de las tarjetas vacías */
+.boletos .tarjeta.vacio {
+    align-items: center;
+}
+
+/* Organiza el título y su icono */
+.boletos h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Cambia el color de los iconos de los títulos */
+.boletos h2 svg {
+    color: var(--morado);
+}
+
+/* Diseño del panel exclusivo del comité */
+.boletos-panel {
+    background-color: var(--lila-suave);
+    box-shadow: inset 0 0 0 1px var(--lila);
+}
+
+/* Contenedor que muestra el total de la compra */
+.boletos-total {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 16px;
+    border-radius: var(--radio-chico);
+    background-color: var(--fondo);
+}
+
+/* Destaca el precio total */
+.boletos-total strong {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--morado);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Fondo del comprobante de compra */
+.boletos-comprobante {
+    background-color: var(--exito-fondo);
+}
+
+/* Cambia el color del título y su icono */
+.boletos-comprobante h2,
+.boletos-comprobante h2 svg {
+    color: var(--exito);
+}
+
+/* Organiza los datos del comprobante en dos columnas */
+.boletos-comprobante dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+    margin: 0;
+}
+
+/* Estilo de los nombres de cada dato */
+.boletos-comprobante dt {
+    font-size: 0.8rem;
+    color: var(--texto-suave);
+}
+
+/* Estilo de la información del comprobante */
+.boletos-comprobante dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Ajustes para pantallas pequeñas como celulares */
+@media (max-width: 700px) {
+
+    /* Permite que el contenido de las tablas ocupe varias líneas */
+    .boletos th,
+    .boletos td {
+        padding: 10px;
+        white-space: normal;
+    }
+
+    /* Cambia el comprobante a una sola columna */
+    .boletos-comprobante dl {
+        grid-template-columns: 1fr;
+    }
+}

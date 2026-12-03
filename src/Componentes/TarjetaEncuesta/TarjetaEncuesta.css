@@ -1,0 +1,180 @@
+/* Tarjeta principal de cada encuesta */
+.tarjetaEncuesta {
+    display: flex;
+    flex-direction: column; /* Acomoda los elementos verticalmente */
+    gap: 14px; /* Separa los elementos */
+    background-color: var(--superficie); /* Color de fondo */
+    border-radius: 22px; /* Redondea las esquinas */
+    box-shadow: var(--sombra); /* Agrega sombra */
+    padding: 20px; /* Espacio interior */
+}
+
+/* Estilo del título de la encuesta */
+.tarjetaEncuesta h3 {
+    font-size: 1.25rem;
+    font-weight: 700; /* Texto en negritas */
+    overflow-wrap: anywhere; /* Evita que el texto se salga */
+}
+
+/* Contenedor de las etiquetas de la encuesta */
+.tarjetaEncuesta-etiquetas {
+    display: flex;
+    flex-wrap: wrap; /* Permite que las etiquetas bajen de línea */
+    gap: 8px;
+}
+
+/* Resultado ganador de una encuesta cerrada */
+.tarjetaEncuesta-ganadora {
+    display: flex;
+    align-items: center; /* Centra los elementos verticalmente */
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: var(--radio-chico);
+    background: linear-gradient(135deg, #7b58d4, #5b3fb0); /* Degradado morado */
+    color: white;
+}
+
+/* Evita que el icono de ganador se reduzca */
+.tarjetaEncuesta-ganadora svg {
+    flex-shrink: 0;
+}
+
+/* Organiza el texto del resultado ganador */
+.tarjetaEncuesta-ganadora span {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Texto pequeño que indica que es la opción ganadora */
+.tarjetaEncuesta-ganadora small {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* Nombre de la opción ganadora */
+.tarjetaEncuesta-ganadora strong {
+    font-size: 1.05rem;
+}
+
+/* Contenedor de las opciones para votar */
+.tarjetaEncuesta-opciones {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+/* Instrucciones que aparecen arriba de las opciones */
+.tarjetaEncuesta-opciones legend {
+    padding: 0;
+    margin-bottom: 10px;
+    font-size: 0.88rem;
+    color: var(--texto-suave);
+}
+
+/* Diseño individual de cada opción de voto */
+.tarjetaEncuesta-opcion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px; /* Altura mínima para facilitar el toque */
+    padding: 8px 14px;
+    border: 2px solid transparent;
+    border-radius: var(--radio-chico);
+    background-color: var(--fondo);
+    cursor: pointer; /* Cambia el cursor al pasar encima */
+    transition: background-color 0.15s, border-color 0.15s;
+}
+
+/* Cambia el fondo cuando el usuario pasa el cursor */
+.tarjetaEncuesta-opcion:hover {
+    background-color: var(--relleno);
+}
+
+/* Cambia el diseño de la opción seleccionada */
+.tarjetaEncuesta-opcion:has(input:checked) {
+    background-color: var(--lila);
+    border-color: var(--morado);
+}
+
+/* Personaliza los botones circulares de selección */
+.tarjetaEncuesta-opcion input {
+    appearance: none; /* Quita el diseño predeterminado del navegador */
+    -webkit-appearance: none;
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    border: 2px solid var(--borde-campo);
+    border-radius: 50%; /* Forma circular */
+    background-color: white;
+    cursor: pointer;
+}
+
+/* Diseño del círculo cuando está seleccionado */
+.tarjetaEncuesta-opcion input:checked {
+    border-color: var(--morado);
+    background-color: var(--morado);
+
+    /* Agrega una palomita blanca mediante un SVG */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+
+    background-size: 16px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Organiza el texto de cada opción */
+.tarjetaEncuesta-opcion span {
+    display: flex;
+    flex-direction: column;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Muestra información adicional de la opción */
+.tarjetaEncuesta-opcion small {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--texto-suave);
+}
+
+/* Contenedor de los resultados de votación */
+.tarjetaEncuesta-resultados {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Tamaño del texto que muestra el total de votos */
+.tarjetaEncuesta > .texto-suave {
+    font-size: 0.9rem;
+}
+
+/* Sección exclusiva para las acciones del comité */
+.tarjetaEncuesta-comite {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: auto; /* Mantiene esta sección hasta abajo */
+    padding-top: 12px;
+    border-top: 1px solid var(--borde); /* Línea divisoria */
+}
+
+/* Estilo del texto que identifica al comité */
+.tarjetaEncuesta-comite small {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase; /* Convierte el texto en mayúsculas */
+    letter-spacing: 0.03em;
+    color: var(--texto-suave);
+}
+
+/* Oculta el contenedor de acciones cuando está vacío */
+.tarjetaEncuesta .acciones:empty {
+    display: none;
+}

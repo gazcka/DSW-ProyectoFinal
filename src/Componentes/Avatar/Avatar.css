@@ -1,0 +1,21 @@
+/* Contenedor circular que muestra las iniciales del usuario */
+.avatar {
+    display: inline-flex; /* Permite centrar las iniciales */
+    justify-content: center; /* Centra horizontalmente */
+    align-items: center; /* Centra verticalmente */
+    flex-shrink: 0; /* Evita que el círculo se haga pequeño */
+    width: 36px; /* Ancho del círculo */
+    height: 36px; /* Alto del círculo */
+    border-radius: 50%; /* Convierte el elemento en círculo */
+    color: white; /* Color de las letras */
+    font-size: 0.82rem; /* Tamaño de las iniciales */
+    font-weight: 700; /* Letras en negritas */
+    letter-spacing: 0.02em; /* Espacio entre letras */
+}
+
+/* Modifica el tamaño del avatar cuando se usa en versión pequeña */
+.avatar.chico {
+    width: 30px;
+    height: 30px;
+    font-size: 0.72rem;
+}

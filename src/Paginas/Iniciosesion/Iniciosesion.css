@@ -1,0 +1,78 @@
+
+/* Estos estilos también los utiliza la página de Registro */
+
+/* Contenedor principal que centra el formulario de inicio de sesión */
+.login {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* Tarjeta que contiene las pestañas y el formulario */
+.login-contenedor {
+    width: 100%;
+    max-width: 420px;
+    padding: 20px;
+    background-color: var(--superficie);
+    border-radius: 24px;
+    box-shadow: var(--sombra);
+}
+
+/* Pestañas para cambiar entre iniciar sesión y registrarse */
+.login-pestanas {
+    display: flex;
+    width: 100%;
+}
+
+/* Organiza los elementos del formulario en una columna */
+.login-formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 24px 4px 4px;
+}
+
+/* Cambia el color y el espacio inferior del texto descriptivo */
+.login-formulario > p {
+    color: var(--texto-suave);
+    margin-bottom: 14px;
+}
+
+/* Ícono de la aplicación que aparece arriba del formulario */
+.login-logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 10px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #8a63e6, #5b3fb0);
+    color: white;
+}
+
+/* Línea divisoria que separa el formulario de la cuenta demo */
+.login-separador {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 14px 0 8px;
+    font-size: 0.88rem;
+}
+
+/* Crea las dos líneas horizontales a los lados de la palabra "o" */
+.login-separador::before,
+.login-separador::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--borde);
+}
+
+/* Da formato al texto que muestra los datos de la cuenta demo */
+.login-formulario > .login-demo {
+    margin: 8px 0 0;
+    font-size: 0.85rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+}

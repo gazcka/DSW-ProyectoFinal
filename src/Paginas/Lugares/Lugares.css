@@ -1,0 +1,128 @@
+
+/* Agrega espacio superior y ajusta el tamaño del texto de la nota */
+.lugares-nota {
+    margin-top: 12px;
+    font-size: 0.85rem;
+}
+
+/* Alinea los títulos de las secciones y sus íconos */
+.seccion h2 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Cambia el color de los íconos dentro de los títulos */
+.seccion h2 svg {
+    color: var(--morado);
+}
+
+/* Estilo para indicar que un servicio sí está incluido */
+.lugares-si {
+    color: var(--exito);
+    font-weight: 600;
+}
+
+/* Estilo para indicar que un servicio no está incluido */
+.lugares-no {
+    color: var(--texto-suave);
+}
+
+/* Organiza los elementos de la calculadora en una columna */
+.lugares-calculadora {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* La tabla de la calculadora tiene borde, pero no necesita sombra propia */
+.lugares-calculadora .tabla-contenedor {
+    box-shadow: none;
+    border: 1px solid var(--borde);
+}
+
+/* Resalta los resultados de dinero dentro de la tabla */
+.lugares-calculadora td strong {
+    color: var(--morado);
+    font-size: 1.05rem;
+}
+
+/* Ajusta el espacio y la sangría de las listas de reglas */
+.lugares-regla ul {
+    margin: 6px 0 0;
+    padding-left: 20px;
+}
+
+/* Da formato al aviso que aparece cuando se supera la capacidad del lugar */
+.lugares-aviso {
+    display: block;
+    font-weight: 400;
+    color: var(--error);
+}
+
+/* Aviso que indica que la tabla se puede deslizar en pantallas pequeñas */
+.lugares-desliza {
+    display: none;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+}
+
+/* Organiza las casillas de servicios en varias columnas */
+.lugares-servicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+/* Ajusta el título del grupo de servicios */
+.lugares-servicios legend {
+    padding: 0;
+    margin-bottom: 8px;
+}
+
+/* Da formato a cada opción de servicio */
+.lugares-servicios label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 6px 14px;
+    border-radius: var(--radio-chico);
+    background-color: var(--fondo);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+/* Cambia el fondo de una opción cuando está seleccionada */
+.lugares-servicios label:has(input:checked) {
+    background-color: var(--lila);
+}
+
+/* Ajusta el tamaño y el color de las casillas de selección */
+.lugares-servicios input {
+    width: 22px;
+    min-height: auto;
+    height: 22px;
+    padding: 0;
+    accent-color: var(--morado);
+}
+
+/* Aplica cambios cuando la pantalla tiene un ancho máximo de 700 píxeles */
+@media (max-width: 700px) {
+
+    /* Muestra el aviso de desplazamiento en pantallas pequeñas */
+    .lugares-desliza {
+        display: block;
+    }
+
+    /* Ajusta el espacio de las celdas para que la tabla quepa mejor */
+    .lugares-calculadora th,
+    .lugares-calculadora td {
+        padding: 10px;
+        white-space: normal;
+    }
+}
