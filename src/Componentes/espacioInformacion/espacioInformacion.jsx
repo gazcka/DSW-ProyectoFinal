@@ -1,5 +1,5 @@
 import { useState } from "react"; // Importa useState para controlar la imagen
-import "./EspacioInformacion.css"; // Importa los estilos
+import "./espacioInformacion.css"; // Importa los estilos
 
 // Componente que crea una tarjeta para publicar avisos
 function EspacioInformacion({ titulo, subtitulo, contenido, imagen, children }) {
