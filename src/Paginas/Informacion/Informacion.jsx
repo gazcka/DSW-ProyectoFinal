@@ -8,7 +8,7 @@ import { Megaphone } from "lucide-react";
 import Boton from "../../Componentes/Boton/Boton.jsx";
 
 // Importa el componente que muestra cada aviso
-import EspacioInformacion from "../../Componentes/EspacioInformacion/EspacioInformacion.jsx";
+import EspacioInformacion from "../../Componentes/espacioInformacion/espacioInformacion.jsx";
 
 // Importa funciones de almacenamiento
 import { leer, guardar, nuevoId } from "../../datos/almacenamiento.js";
