@@ -1,8 +1,5 @@
-// Importa Link para navegar entre las diferentes secciones
-import { Link } from "react-router-dom";
-
 // Importa los iconos que se utilizan en la página
-import { ChevronRight, MapPin, Megaphone, MessageCircle, Ticket, Vote } from "lucide-react";
+import { MapPin, Ticket, Vote } from "lucide-react";
 
 // Importa la función para recuperar información guardada
 import { leer } from "../../datos/almacenamiento.js";
@@ -10,25 +7,10 @@ import { leer } from "../../datos/almacenamiento.js";
 // Importa la función que identifica la opción más votada
 import { opcionMasVotada } from "../../datos/formatos.js";
 
-// Importa el contexto de sesión
-import { useSesion } from "../../contexto/SesionContexto.js";
-
 // Importa los estilos de la página
 import "./Home.css";
 
-// Lista de accesos a las secciones de la aplicación
-const ACCESOS = [
-    { ruta: "/informacion", titulo: "Información", texto: "Avisos oficiales del comité.", icono: Megaphone },
-    { ruta: "/lugares", titulo: "Lugares", texto: "Compara cotizaciones y calcula cuánto pagarías.", icono: MapPin },
-    { ruta: "/encuesta", titulo: "Encuestas", texto: "Vota por el lugar, la comida y la música.", icono: Vote },
-    { ruta: "/chat", titulo: "Chat", texto: "Platica con tu generación.", icono: MessageCircle },
-    { ruta: "/boletos", titulo: "Boletos", texto: "Compra tus boletos cuando se abra la venta.", icono: Ticket }
-];
-
 function Home() {
-    // Obtiene los datos del usuario que inició sesión
-    const { sesion } = useSesion();
-
     // Recupera las encuestas, lugares y boletos guardados
     const encuestas = leer("encuestas");
     const lugares = leer("lugares");
@@ -36,24 +18,6 @@ function Home() {
 
     // Filtra las encuestas que todavía están abiertas
     const abiertas = encuestas.filter((encuesta) => !encuesta.cerrada);
-
-    // Identifica las encuestas abiertas que el usuario todavía no ha votado
-    const pendientes = abiertas.filter(
-        (encuesta) => sesion && encuesta.votantes[sesion.correo] === undefined
-    );
-
-    // Mensaje predeterminado para mostrar el avance del usuario
-    let textoPendientes = "Ya votaste en todas las encuestas abiertas";
-
-    // Cambia el mensaje si falta una encuesta
-    if (pendientes.length === 1) {
-        textoPendientes = "Te falta votar en 1 encuesta";
-    }
-
-    // Cambia el mensaje si faltan varias encuestas
-    if (pendientes.length > 1) {
-        textoPendientes = "Te falta votar en " + pendientes.length + " encuestas";
-    }
 
     // Obtiene el resultado de cada encuesta
     function resultadoDe(encuesta) {
