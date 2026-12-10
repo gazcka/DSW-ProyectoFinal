@@ -15,8 +15,8 @@ import TarjetaLugar from "../../Componentes/TarjetaLugar/TarjetaLugar.jsx";
 // Importa las funciones para leer y guardar información
 import { leer, guardar } from "../../datos/almacenamiento.js";
 
-// Importa los datos iniciales de asistentes y servicios
-import { ASISTENTES_ESPERADOS, SERVICIOS } from "../../datos/datosIniciales.js";
+// Importa el número de asistentes esperados
+import { ASISTENTES_ESPERADOS } from "../../datos/datosIniciales.js";
 
 // Importa funciones para calcular y mostrar cantidades de dinero
 import { costoPorPersona, formatoDinero, pagoEstudiante } from "../../datos/formatos.js";
